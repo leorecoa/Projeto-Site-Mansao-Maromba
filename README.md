@@ -88,6 +88,7 @@ Aplicação de e-commerce com foco em robustez de fluxo (auth, checkout, admin),
 - Service role restrita ao backend/edge (não usar no frontend).
 - Webhook com validação de assinatura.
 - Sanitização/validação de entrada e tratamento de erro consistente.
+- Cabeçalhos de segurança na Vercel: CSP compatível com Tailwind CDN, Google Fonts, Supabase, ViaCEP, QR, mapa do Google e Tag Manager, além de HSTS, Referrer-Policy e Permissions-Policy.
 
 ## Qualidade
 
