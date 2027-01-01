@@ -4,7 +4,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'tigrinho',
     name: 'Combo Tigrinho',
-    description: 'MANGA + MARACUJÁ. ENERGIA INTENSA QUE INCENDEIA A NOITE.',
+    description: 'Manga com maracujá, pronto para servir gelado.',
     price: 89.9,
     volume: '1L',
     type: 'Cocktail Alcoólico Gaseificado',
@@ -20,7 +20,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'darkness',
     name: 'Double Darkness',
-    description: 'PRETO FOSCO. MISTÉRIO E ELEGÂNCIA PARA O ROLÊ URBANO.',
+    description: 'Combo completo para compartilhar, sem complicação.',
     price: 99.9,
     volume: '1L',
     type: 'Cocktail Alcoólico Gaseificado',
@@ -36,7 +36,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'pink',
     name: 'Combo Pink',
-    description: 'VIBE NEON. ATITUDE QUE BRILHA NO ESCURO DO CLUB.',
+    description: 'Doce na medida, favorito de quem pede de novo.',
     price: 94.9,
     volume: '1L',
     type: 'Cocktail Alcoólico Gaseificado',
@@ -52,7 +52,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'vodka',
     name: 'Vodka Combo',
-    description: 'AZUL E ROSA. O EQUILÍBRIO PERFEITO ENTRE GELO E FOGO.',
+    description: 'Vodka com acompanhamentos, montado na hora do pedido.',
     price: 84.9,
     volume: '1L',
     type: 'Cocktail Alcoólico Gaseificado',

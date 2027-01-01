@@ -9,17 +9,19 @@ interface ReviewSectionProps {
 
 const ReviewSection: React.FC<ReviewSectionProps> = ({ reviews, activeTheme }) => {
   return (
-    <section className="py-24 px-6">
+    <section className="bg-white px-6 py-24">
       <div className="container mx-auto">
-        <h2 className="text-4xl font-syncopate font-bold mb-12">RECONHECIMENTO.</h2>
+        <h2 className="mb-12 text-4xl font-black tracking-tight text-slate-900">
+          Quem comprou, aprovou
+        </h2>
         <div className="flex gap-6 overflow-x-auto pb-8 snap-x no-scrollbar">
           {reviews.map((review) => (
             <div
               key={review.id}
-              className="min-w-[300px] md:min-w-[400px] snap-center glass-card p-8 rounded-3xl"
+              className="min-w-[300px] snap-center rounded-3xl border border-slate-200 bg-white p-8 shadow-sm md:min-w-[400px]"
             >
               <div className="flex justify-between items-center mb-6">
-                <div className="flex text-yellow-500">
+                <div className="flex text-blue-600">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
@@ -29,18 +31,16 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ reviews, activeTheme }) =
                     />
                   ))}
                 </div>
-                <span className="text-xs text-gray-500 font-bold uppercase">{review.date}</span>
+                <span className="text-xs font-bold uppercase text-slate-500">{review.date}</span>
               </div>
-              <p className="text-lg italic text-white/80 mb-8 italic">
-                &ldquo;{review.comment}&rdquo;
-              </p>
+              <p className="mb-8 text-lg italic text-slate-700">&ldquo;{review.comment}&rdquo;</p>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center font-bold">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 font-bold text-blue-700">
                   {review.user[0]}
                 </div>
                 <div>
-                  <h4 className="font-bold">{review.user}</h4>
-                  <p className="text-xs text-gray-500">Cliente Verificado</p>
+                  <h4 className="font-bold text-slate-900">{review.user}</h4>
+                  <p className="text-xs text-slate-500">Cliente verificado</p>
                 </div>
               </div>
             </div>

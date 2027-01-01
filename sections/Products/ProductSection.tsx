@@ -3,59 +3,62 @@ import { Product, Theme } from '../../types';
 import { Plus } from 'lucide-react';
 import { useCart } from '../../store/useCart';
 import { formatCurrency } from '../../utils/format';
+import Reveal from '../../components/feedback/Reveal';
 
 interface ProductSectionProps {
   products: Product[];
   activeTheme: Theme;
 }
 
-const ProductSection: React.FC<ProductSectionProps> = ({ products, activeTheme }) => {
+const ProductSection: React.FC<ProductSectionProps> = ({ products }) => {
   const { addToCart } = useCart();
 
   return (
-    <section id="products" className="py-24 px-6 relative">
+    <section id="products" className="bg-slate-50 px-6 py-24">
       <div className="container mx-auto">
-        <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <span
-              className="text-xs font-bold uppercase tracking-[0.3em]"
-              style={{ color: activeTheme.primary }}
-            >
-              Catálogo Premium
-            </span>
-            <h2 className="text-4xl md:text-6xl font-syncopate font-bold mt-2">OS BRABOS.</h2>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {products.map((product) => (
-            <div
-              key={product.id}
-              className="group glass-card p-6 rounded-3xl transition-all duration-500 hover:-translate-y-2 flex flex-col h-full"
-            >
-              <div className="relative mb-6 flex justify-center h-64">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-full object-contain transition-transform group-hover:scale-110"
-                />
-              </div>
-              <div className="mt-auto">
-                <h3 className="text-xl font-bold mb-1">{product.name}</h3>
-                <p className="text-xs text-gray-400 mb-4 uppercase tracking-widest">
-                  {product.volume} · {product.type}
-                </p>
-                <div className="flex justify-between items-center">
-                  <span className="text-2xl font-bold">{formatCurrency(product.price)}</span>
-                  <button
-                    onClick={() => addToCart(product)}
-                    className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg"
-                    style={{ backgroundColor: product.theme.primary, color: '#000' }}
-                  >
-                    <Plus size={24} />
-                  </button>
+        <Reveal>
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-blue-700">
+            Vitrine
+          </span>
+          <h2 className="mt-2 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">
+            Produtos da loja
+          </h2>
+          <p className="mt-3 max-w-xl text-slate-600">
+            Escolha, adicione ao pedido e finalize sem dificuldade.
+          </p>
+        </Reveal>
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((product, index) => (
+            <Reveal key={product.id} delayMs={index * 80} className="h-full">
+              <article className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="mb-6 flex h-56 items-center justify-center rounded-2xl bg-slate-50">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="h-full object-contain p-4"
+                    loading="lazy"
+                  />
                 </div>
-              </div>
-            </div>
+                <div className="mt-auto">
+                  <h3 className="text-lg font-bold text-slate-900">{product.name}</h3>
+                  <p className="mb-4 mt-1 text-xs uppercase tracking-widest text-slate-500">
+                    {product.volume} · {product.type}
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-black text-slate-900">
+                      {formatCurrency(product.price)}
+                    </span>
+                    <button
+                      onClick={() => addToCart(product)}
+                      aria-label={`Adicionar ${product.name} ao pedido`}
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-600 text-white transition hover:bg-blue-700 active:scale-95"
+                    >
+                      <Plus size={22} />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
