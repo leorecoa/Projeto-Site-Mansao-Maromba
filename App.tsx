@@ -111,7 +111,7 @@ export default function App() {
 
   useEffect(() => {
     if (activeTheme) {
-      document.body.style.background = activeTheme.bg;
+      document.body.style.background = '#ffffff';
       document.body.style.transition = 'background 1.2s cubic-bezier(0.42, 0, 0.58, 1)';
     }
   }, [activeTheme]);
@@ -140,7 +140,7 @@ export default function App() {
       return <SplashScreen onAnimationEnd={() => {}} isFadingOut={false} />;
     }
     return (
-      <div className="h-screen bg-black flex items-center justify-center text-white">
+      <div className="h-screen bg-white flex items-center justify-center text-slate-900">
         Carregando...
       </div>
     );
@@ -149,7 +149,7 @@ export default function App() {
   const isHome = location.pathname === '/';
 
   return (
-    <div className="min-h-screen transition-colors duration-1000 overflow-x-hidden">
+    <div className="min-h-screen bg-white text-slate-900 overflow-x-hidden">
       {isHome && showSplashScreen && (
         <SplashScreen
           onAnimationEnd={() => setShowSplashScreen(false)}
@@ -160,7 +160,7 @@ export default function App() {
       <Navbar theme={activeTheme} />
 
       <main>
-        <Suspense fallback={<div className="h-screen bg-black" />}>
+        <Suspense fallback={<div className="h-screen bg-white" />}>
           <Routes>
             <Route
               path="/"
