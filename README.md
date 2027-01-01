@@ -20,6 +20,8 @@ Aplicação de e-commerce com foco em robustez de fluxo (auth, checkout, admin),
 
 Identidade visual própria e clean: branco, preto e azul, com movimento de scroll suave e respeito a `prefers-reduced-motion`. A vitrine pública mostra produto, preço e pedido sem dificuldade.
 
+A vitrine pública revela os produtos com movimento ao rolar, cards claros com foto, preço e botão de adicionar ao pedido. Um teste de contrato impede o retorno do visual escuro com brilho.
+
 ## Demo
 
 - Live: `https://projeto-site-mansao-maromba.vercel.app/`

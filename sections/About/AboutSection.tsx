@@ -7,12 +7,14 @@ interface AboutSectionProps {
 
 const AboutSection: React.FC<AboutSectionProps> = ({ activeTheme: _activeTheme }) => {
   return (
-    <section id="about" className="py-24 px-6">
+    <section id="about" className="bg-white px-6 py-24">
       <div className="container mx-auto">
-        <h2 className="text-4xl md:text-6xl font-syncopate font-bold mb-8">Sobre Nós</h2>
-        <p className="text-xl text-gray-400 max-w-3xl">
-          A Mansão Maromba é o depósito digital mais brabo de São Paulo. Experiência premium, combos
-          exclusivos e entrega veloz.
+        <h2 className="mb-8 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">
+          Sobre a loja
+        </h2>
+        <p className="max-w-3xl text-xl leading-relaxed text-slate-600">
+          A Mansão Maromba monta a vitrine da loja de forma simples: produtos com foto, preço claro
+          e pedido sem dificuldade para o cliente.
         </p>
       </div>
     </section>
