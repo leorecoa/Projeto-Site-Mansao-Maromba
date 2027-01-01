@@ -80,6 +80,7 @@ Aplicação de e-commerce com foco em robustez de fluxo (auth, checkout, admin),
 - Páginas institucionais: Termos, Privacidade, FAQ.
 - Página 404 e página de erro.
 - ErrorBoundary global para falhas inesperadas na UI.
+- Catálogo com tempo limite de 5 segundos e retorno aos produtos locais se o Supabase não responder, sem travar o login.
 
 ## Segurança
 
@@ -116,7 +117,7 @@ Workflow em `.github/workflows/ci.yml`:
 - testes com cobertura dos módulos unitários (`npm run test:coverage`); o restante da interface é coberto pelos gates E2E
 - preview da Vercel pelo workflow somente quando os segredos da Vercel estão configurados; sem eles, o preview nativo da Vercel continua valendo
 - gate E2E de checkout crítico
-- gate E2E de ErrorBoundary (com artifact do Playwright); a prova pública sempre roda e a prova admin pula nomeada somente se a credencial admin estiver ausente, inválida ou não confirmada
+- gate E2E de ErrorBoundary (com artifact do Playwright); a prova pública sempre roda e a prova admin pula nomeada somente se a credencial admin estiver ausente, inválida ou não confirmada, ou se a autenticação ficar sem resposta do Supabase
 
 ## Setup
 
