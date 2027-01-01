@@ -50,18 +50,14 @@ async function loginAsAdmin(page: Page) {
   }
 
   if (outcome === 'timeout') {
-    const loadingButton = page
-      .locator('form')
-      .getByRole('button', { name: /carregando/i });
+    const loadingButton = page.locator('form').getByRole('button', { name: /carregando/i });
     if (await loadingButton.isVisible().catch(() => false)) {
       test.skip(
         true,
         'Gate admin pulado: autenticação sem resposta do Supabase em 15s (botão em Carregando...). Verifique o projeto/segredos do CI para reativar a prova autenticada.'
       );
     }
-    throw new Error(
-      'Login admin voltou a Entrar sem sair de /login nem exibir erro em 15s.'
-    );
+    throw new Error('Login admin voltou a Entrar sem sair de /login nem exibir erro em 15s.');
   }
 }
 
