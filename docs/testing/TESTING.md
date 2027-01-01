@@ -80,10 +80,10 @@ npm run test:coverage
 
 ```typescript
 // tests/myFeature.test.ts
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from "vitest";
 
-describe('Minha funcionalidade', () => {
-  it('should work correctly', () => {
+describe("Minha funcionalidade", () => {
+  it("should work correctly", () => {
     expect(true).toBe(true);
   });
 });
@@ -138,11 +138,11 @@ npx playwright test --project=chromium
 
 ```typescript
 // tests/e2e/myFlow.spec.ts
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
-test.describe('Meu fluxo', () => {
-  test('should do something', async ({ page }) => {
-    await page.goto('/');
+test.describe("Meu fluxo", () => {
+  test("should do something", async ({ page }) => {
+    await page.goto("/");
     await expect(page).toHaveTitle(/MostraLoja/);
   });
 });
@@ -209,7 +209,7 @@ Testes rodam automaticamente em:
 1. **Arrange, Act, Assert**
 
 ```typescript
-it('should add item', () => {
+it("should add item", () => {
   // Arrange
   const store = useCartStore.getState();
 
@@ -232,7 +232,7 @@ beforeEach(() => {
 3. **Testar casos extremos**
 
 ```typescript
-it('should handle negative quantity', () => {
+it("should handle negative quantity", () => {
   // Test edge case
 });
 ```
@@ -339,11 +339,11 @@ test-results/
 export default defineConfig({
   test: {
     globals: true,
-    environment: 'jsdom',
-    setupFiles: './tests/setup.ts',
+    environment: "jsdom",
+    setupFiles: "./tests/setup.ts",
     coverage: {
-      provider: 'v8',
-      reporter: ['text', 'json', 'html'],
+      provider: "v8",
+      reporter: ["text", "json", "html"],
     },
   },
 });
@@ -353,13 +353,13 @@ export default defineConfig({
 
 ```typescript
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: "./tests/e2e",
   use: {
-    baseURL: 'http://localhost:5173',
-    trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
+    baseURL: "http://localhost:5173",
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
   },
-  projects: [{ name: 'chromium' }, { name: 'firefox' }, { name: 'webkit' }],
+  projects: [{ name: "chromium" }, { name: "firefox" }, { name: "webkit" }],
 });
 ```
 

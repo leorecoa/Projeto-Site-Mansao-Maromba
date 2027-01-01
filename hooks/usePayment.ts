@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { supabase } from '@/services/supabase';
-import { getErrorMessage } from '@/utils/errors';
-import { logError } from '@/utils/logger';
-import { createRequestId, trackEvent } from '@/utils/observability';
+import { useState } from "react";
+import { supabase } from "@/services/supabase";
+import { getErrorMessage } from "@/utils/errors";
+import { logError } from "@/utils/logger";
+import { createRequestId, trackEvent } from "@/utils/observability";
 
 interface PaymentResult {
   success: boolean;
@@ -17,54 +17,65 @@ export function usePayment() {
 
   const processPayment = async (
     orderId: string,
-    method: 'credit_card' | 'pix' | 'boleto'
+    method: "credit_card" | "pix" | "boleto",
   ): Promise<PaymentResult> => {
-    const requestId = createRequestId('payment');
+    const requestId = createRequestId("payment");
     setLoading(true);
     setError(null);
-    trackEvent('payment_started', { request_id: requestId, order_id: orderId, method });
+    trackEvent("payment_started", {
+      request_id: requestId,
+      order_id: orderId,
+      method,
+    });
 
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
-      if (method === 'pix') {
+      if (method === "pix") {
         const pixCode =
-          '00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000520400005303986540510.005802BR5911MostraLoja6008Sao Paulo62070503***6304E2CA';
+          "00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000520400005303986540510.005802BR5911MostraLoja6008Sao Paulo62070503***6304E2CA";
 
         const { error: updateError } = await supabase
-          .from('orders')
+          .from("orders")
           .update({
-            payment_method: 'pix',
-            status: 'pending',
+            payment_method: "pix",
+            status: "pending",
           })
-          .eq('id', orderId);
+          .eq("id", orderId);
 
         if (updateError) throw updateError;
 
-        trackEvent('payment_pix_pending', { request_id: requestId, order_id: orderId });
+        trackEvent("payment_pix_pending", {
+          request_id: requestId,
+          order_id: orderId,
+        });
         return { success: true, qrCode: pixCode };
       }
 
       const { error: updateError } = await supabase
-        .from('orders')
+        .from("orders")
         .update({
-          status: 'paid',
+          status: "paid",
           payment_method: method,
           updated_at: new Date().toISOString(),
         })
-        .eq('id', orderId);
+        .eq("id", orderId);
 
       if (updateError) throw updateError;
 
-      trackEvent('payment_marked_paid', { request_id: requestId, order_id: orderId, method });
+      trackEvent("payment_marked_paid", {
+        request_id: requestId,
+        order_id: orderId,
+        method,
+      });
       return {
         success: true,
         paymentId: `PAY-${Math.random().toString(36).substr(2, 9).toUpperCase()}`,
       };
     } catch (err: unknown) {
-      logError('usePayment.processPayment', err);
-      const message = getErrorMessage(err, 'Erro ao processar pagamento');
-      trackEvent('payment_failed', {
+      logError("usePayment.processPayment", err);
+      const message = getErrorMessage(err, "Erro ao processar pagamento");
+      trackEvent("payment_failed", {
         request_id: requestId,
         order_id: orderId,
         method,

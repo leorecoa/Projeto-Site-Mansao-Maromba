@@ -1,16 +1,20 @@
-import React from 'react';
+import React from "react";
 
 interface SplashScreenProps {
   onAnimationEnd: () => void;
   isFadingOut: boolean;
 }
 
-const SplashScreen: React.FC<SplashScreenProps> = ({ onAnimationEnd, isFadingOut }) => {
+const SplashScreen: React.FC<SplashScreenProps> = ({
+  onAnimationEnd,
+  isFadingOut,
+}) => {
   return (
     <div
-      className={`fixed inset-0 z-[999] flex items-center justify-center overflow-hidden ${isFadingOut ? 'splash-container splash-fade-out' : 'splash-container'}`}
+      className={`fixed inset-0 z-[999] flex items-center justify-center overflow-hidden ${isFadingOut ? "splash-container splash-fade-out" : "splash-container"}`}
       onAnimationEnd={(e) => {
-        if (isFadingOut && e.animationName === 'splash-fade-out') onAnimationEnd();
+        if (isFadingOut && e.animationName === "splash-fade-out")
+          onAnimationEnd();
       }}
     >
       <div className="relative z-10 flex flex-col items-center gap-8 px-6">

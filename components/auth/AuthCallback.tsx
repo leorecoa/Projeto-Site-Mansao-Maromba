@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { supabase } from '../../services/supabase';
-import { mapAuthErrorMessage } from '../../utils/authErrors';
-import { AUTH_LOGO_URL, OAUTH_REDIRECT_STORAGE_KEY, sanitizeRedirectPath } from './authShared';
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { supabase } from "../../services/supabase";
+import { mapAuthErrorMessage } from "../../utils/authErrors";
+import {
+  AUTH_LOGO_URL,
+  OAUTH_REDIRECT_STORAGE_KEY,
+  sanitizeRedirectPath,
+} from "./authShared";
 const SESSION_POLL_ATTEMPTS = 6;
 const SESSION_POLL_INTERVAL_MS = 300;
 const SUCCESS_REDIRECT_DELAY_MS = 120;
@@ -26,7 +30,7 @@ function clearStoredRedirectPath() {
 export default function AuthCallback() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [status, setStatus] = useState('Entrando...');
+  const [status, setStatus] = useState("Entrando...");
   const hasProcessed = useRef(false);
 
   useEffect(() => {
@@ -35,13 +39,16 @@ export default function AuthCallback() {
     }
     hasProcessed.current = true;
 
-    const code = searchParams.get('code');
-    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-    const hashAccessToken = hashParams.get('access_token');
-    const hashRefreshToken = hashParams.get('refresh_token');
-    const oauthError = searchParams.get('error_description') || searchParams.get('error');
+    const code = searchParams.get("code");
+    const hashParams = new URLSearchParams(
+      window.location.hash.replace(/^#/, ""),
+    );
+    const hashAccessToken = hashParams.get("access_token");
+    const hashRefreshToken = hashParams.get("refresh_token");
+    const oauthError =
+      searchParams.get("error_description") || searchParams.get("error");
     const redirectPath = sanitizeRedirectPath(
-      searchParams.get('redirect') || getStoredRedirectPath()
+      searchParams.get("redirect") || getStoredRedirectPath(),
     );
 
     const exchangeCode = async () => {
@@ -49,7 +56,7 @@ export default function AuthCallback() {
         if (oauthError) {
           const readableError = (() => {
             try {
-              return decodeURIComponent(oauthError.replace(/\+/g, ' '));
+              return decodeURIComponent(oauthError.replace(/\+/g, " "));
             } catch {
               return oauthError;
             }
@@ -57,20 +64,25 @@ export default function AuthCallback() {
           setStatus(readableError);
           setTimeout(
             () =>
-              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
-            2500
+              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+                replace: true,
+              }),
+            2500,
           );
           return;
         }
 
-        setStatus('Finalizando autenticacao...');
+        setStatus("Finalizando autenticacao...");
 
         // If session is already available, continue gracefully.
         const { data: initialSessionData } = await supabase.auth.getSession();
         if (initialSessionData?.session) {
           clearStoredRedirectPath();
-          setStatus('Login concluido. Redirecionando...');
-          setTimeout(() => navigate(redirectPath, { replace: true }), SUCCESS_REDIRECT_DELAY_MS);
+          setStatus("Login concluido. Redirecionando...");
+          setTimeout(
+            () => navigate(redirectPath, { replace: true }),
+            SUCCESS_REDIRECT_DELAY_MS,
+          );
           return;
         }
 
@@ -85,8 +97,11 @@ export default function AuthCallback() {
             setStatus(mapAuthErrorMessage(sessionError));
             setTimeout(
               () =>
-                navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
-              2500
+                navigate(
+                  `/login?redirect=${encodeURIComponent(redirectPath)}`,
+                  { replace: true },
+                ),
+              2500,
             );
             return;
           }
@@ -95,60 +110,74 @@ export default function AuthCallback() {
         if (!code) {
           // Avoid false-negative failures while auth client finalizes OAuth URL parsing.
           for (let attempt = 0; attempt < SESSION_POLL_ATTEMPTS; attempt += 1) {
-            const { data: polledSessionData } = await supabase.auth.getSession();
+            const { data: polledSessionData } =
+              await supabase.auth.getSession();
             if (polledSessionData?.session) {
               clearStoredRedirectPath();
-              setStatus('Login concluido. Redirecionando...');
+              setStatus("Login concluido. Redirecionando...");
               setTimeout(
                 () => navigate(redirectPath, { replace: true }),
-                SUCCESS_REDIRECT_DELAY_MS
+                SUCCESS_REDIRECT_DELAY_MS,
               );
               return;
             }
 
-            await new Promise((resolve) => setTimeout(resolve, SESSION_POLL_INTERVAL_MS));
+            await new Promise((resolve) =>
+              setTimeout(resolve, SESSION_POLL_INTERVAL_MS),
+            );
           }
 
-          setStatus('Nao foi possivel concluir o login. Tente novamente.');
+          setStatus("Nao foi possivel concluir o login. Tente novamente.");
           setTimeout(
             () =>
-              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
-            2500
+              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+                replace: true,
+              }),
+            2500,
           );
           return;
         }
 
-        const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+        const { data, error } =
+          await supabase.auth.exchangeCodeForSession(code);
 
         if (error) {
           setStatus(mapAuthErrorMessage(error));
           setTimeout(
             () =>
-              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
-            2500
+              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+                replace: true,
+              }),
+            2500,
           );
           return;
         }
 
         if (data?.session) {
           clearStoredRedirectPath();
-          setStatus('Login concluido. Redirecionando...');
+          setStatus("Login concluido. Redirecionando...");
           setTimeout(() => {
             navigate(redirectPath, { replace: true });
           }, SUCCESS_REDIRECT_DELAY_MS);
           return;
         }
 
-        setStatus('Nao foi possivel concluir o login.');
+        setStatus("Nao foi possivel concluir o login.");
         setTimeout(
-          () => navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
-          2500
+          () =>
+            navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+              replace: true,
+            }),
+          2500,
         );
       } catch (err) {
         setStatus(mapAuthErrorMessage(err));
         setTimeout(
-          () => navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
-          2500
+          () =>
+            navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+              replace: true,
+            }),
+          2500,
         );
       }
     };

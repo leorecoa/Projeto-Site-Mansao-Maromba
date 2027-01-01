@@ -1,7 +1,7 @@
-import React from 'react';
-import { Theme } from '../../types';
-import { Instagram, MapPin, Phone, MessageCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { Theme } from "../../types";
+import { Instagram, MapPin, Phone, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface FooterProps {
   activeTheme: Theme;
@@ -24,7 +24,8 @@ const Footer: React.FC<FooterProps> = ({ activeTheme }) => {
               </span>
             </div>
             <p className="text-gray-500 text-sm leading-relaxed mb-6">
-              Vitrine simples da sua loja: produtos, preços e pedido sem dificuldade.
+              Vitrine simples da sua loja: produtos, preços e pedido sem
+              dificuldade.
             </p>
             <div className="flex gap-4">
               <a
@@ -49,27 +50,42 @@ const Footer: React.FC<FooterProps> = ({ activeTheme }) => {
             </h4>
             <ul className="space-y-4 text-slate-600 text-sm font-medium">
               <li>
-                <a href="#hero" className="hover:text-slate-900 transition-colors">
+                <a
+                  href="#hero"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Home
                 </a>
               </li>
               <li>
-                <a href="#products" className="hover:text-slate-900 transition-colors">
+                <a
+                  href="#products"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Combos
                 </a>
               </li>
               <li>
-                <Link to="/terms" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/terms"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Termos
                 </Link>
               </li>
               <li>
-                <Link to="/privacy" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/privacy"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   Privacidade
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="hover:text-slate-900 transition-colors">
+                <Link
+                  to="/faq"
+                  className="hover:text-slate-900 transition-colors"
+                >
                   FAQ
                 </Link>
               </li>
@@ -81,7 +97,11 @@ const Footer: React.FC<FooterProps> = ({ activeTheme }) => {
             </h4>
             <ul className="space-y-4 text-slate-600 text-sm font-medium">
               <li className="flex items-start gap-3">
-                <MapPin size={16} className="mt-0.5" style={{ color: activeTheme.primary }} />
+                <MapPin
+                  size={16}
+                  className="mt-0.5"
+                  style={{ color: activeTheme.primary }}
+                />
                 <span>R. Augusta, 506, SP</span>
               </li>
               <li className="flex items-center gap-3">

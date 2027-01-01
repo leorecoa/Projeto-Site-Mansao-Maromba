@@ -68,7 +68,7 @@ npm run dev
 
 ```typescript
 // components/products/ProductCard.tsx
-import { useAnalytics } from '../../hooks/useAnalytics';
+import { useAnalytics } from "../../hooks/useAnalytics";
 
 const { trackEvent } = useAnalytics();
 
@@ -76,7 +76,7 @@ const handleAddToCart = () => {
   addToCart(product);
 
   // Track evento
-  trackEvent('add_to_cart', {
+  trackEvent("add_to_cart", {
     item_id: product.id,
     item_name: product.name,
     price: product.price,
@@ -89,7 +89,7 @@ const handleAddToCart = () => {
 
 ```typescript
 // components/checkout/CheckoutPage.tsx
-import { useAnalytics } from '../../hooks/useAnalytics';
+import { useAnalytics } from "../../hooks/useAnalytics";
 
 const { trackEvent } = useAnalytics();
 
@@ -97,10 +97,10 @@ const handleSubmit = async () => {
   await createOrder(orderData);
 
   // Track compra
-  trackEvent('purchase', {
+  trackEvent("purchase", {
     transaction_id: orderId,
     value: cartTotal,
-    currency: 'BRL',
+    currency: "BRL",
     items: cart.map((item) => ({
       item_id: item.id,
       item_name: item.name,
@@ -118,7 +118,7 @@ const handleSubmit = async () => {
 const { trackEvent } = useAnalytics();
 
 const handleSearch = (query: string) => {
-  trackEvent('search', {
+  trackEvent("search", {
     search_term: query,
   });
 };

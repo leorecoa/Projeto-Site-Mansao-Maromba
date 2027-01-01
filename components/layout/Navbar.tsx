@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ShoppingCart, Menu, X, LogOut, Package } from 'lucide-react';
-import { useCart } from '../../store/useCart';
-import { useAuth } from '../../hooks/useAuth';
-import { Theme } from '../../types';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ShoppingCart, Menu, X, LogOut, Package } from "lucide-react";
+import { useCart } from "../../store/useCart";
+import { useAuth } from "../../hooks/useAuth";
+import { Theme } from "../../types";
 
 interface NavbarProps {
   theme?: Theme;
@@ -15,11 +15,11 @@ export default function Navbar({ theme }: NavbarProps) {
   const { user, signOut } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const primaryColor = theme?.primary || '#2563eb';
+  const primaryColor = theme?.primary || "#2563eb";
 
   const handleSignOut = async () => {
     await signOut();
-    navigate('/login');
+    navigate("/login");
   };
 
   return (
@@ -29,7 +29,7 @@ export default function Navbar({ theme }: NavbarProps) {
           {/* Logo */}
           <div
             className="flex-shrink-0 cursor-pointer flex items-center gap-3"
-            onClick={() => navigate('/')}
+            onClick={() => navigate("/")}
           >
             <img
               src="/favicon.svg"
@@ -44,7 +44,7 @@ export default function Navbar({ theme }: NavbarProps) {
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
             <button
-              onClick={() => navigate('/')}
+              onClick={() => navigate("/")}
               className="text-slate-600 hover:text-slate-900 transition-colors text-sm font-medium uppercase tracking-widest"
             >
               Home
@@ -52,7 +52,7 @@ export default function Navbar({ theme }: NavbarProps) {
 
             {user && (
               <button
-                onClick={() => navigate('/minha-conta')}
+                onClick={() => navigate("/minha-conta")}
                 className="text-slate-600 hover:text-slate-900 transition-colors text-sm font-medium uppercase tracking-widest flex items-center gap-2"
               >
                 <Package size={16} />
@@ -82,7 +82,8 @@ export default function Navbar({ theme }: NavbarProps) {
                 <div className="text-right hidden lg:block">
                   <p className="text-xs text-slate-500">Olá,</p>
                   <p className="text-sm font-bold text-slate-900 max-w-[100px] truncate">
-                    {user.user_metadata?.full_name?.split(' ')[0] || 'Marombeiro'}
+                    {user.user_metadata?.full_name?.split(" ")[0] ||
+                      "Marombeiro"}
                   </p>
                 </div>
                 <button
@@ -95,7 +96,7 @@ export default function Navbar({ theme }: NavbarProps) {
               </div>
             ) : (
               <button
-                onClick={() => navigate('/login')}
+                onClick={() => navigate("/login")}
                 className="px-6 py-2 rounded-full font-bold text-white transition-transform hover:scale-105"
                 style={{ backgroundColor: primaryColor }}
               >
@@ -136,7 +137,7 @@ export default function Navbar({ theme }: NavbarProps) {
           <div className="px-4 pt-2 pb-6 space-y-2">
             <button
               onClick={() => {
-                navigate('/');
+                navigate("/");
                 setIsMobileMenuOpen(false);
               }}
               className="block w-full text-left px-4 py-3.5 text-slate-700 hover:bg-slate-100 rounded-lg"
@@ -147,7 +148,7 @@ export default function Navbar({ theme }: NavbarProps) {
             {user && (
               <button
                 onClick={() => {
-                  navigate('/minha-conta');
+                  navigate("/minha-conta");
                   setIsMobileMenuOpen(false);
                 }}
                 className="block w-full text-left px-4 py-3.5 text-slate-700 hover:bg-slate-100 rounded-lg flex items-center gap-2"
@@ -171,7 +172,7 @@ export default function Navbar({ theme }: NavbarProps) {
             ) : (
               <button
                 onClick={() => {
-                  navigate('/login');
+                  navigate("/login");
                   setIsMobileMenuOpen(false);
                 }}
                 className="block w-full text-center px-4 py-3.5 mt-4 rounded-lg font-bold text-white"

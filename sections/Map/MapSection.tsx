@@ -1,6 +1,6 @@
-import React from 'react';
-import { MapPin, Phone, Instagram, Navigation } from 'lucide-react';
-import { Theme } from '../../types';
+import React from "react";
+import { MapPin, Phone, Instagram, Navigation } from "lucide-react";
+import { Theme } from "../../types";
 
 interface MapSectionProps {
   activeTheme: Theme;
@@ -11,7 +11,9 @@ const MapSection: React.FC<MapSectionProps> = ({ activeTheme }) => {
     <section id="location" className="bg-slate-50 px-6 py-24">
       <div className="container mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4 space-y-8">
-          <h2 className="mb-6 text-4xl font-black tracking-tight text-slate-900">Onde estamos</h2>
+          <h2 className="mb-6 text-4xl font-black tracking-tight text-slate-900">
+            Onde estamos
+          </h2>
           <div className="space-y-4">
             <div className="flex gap-4">
               <MapPin style={{ color: activeTheme.primary }} />
