@@ -18,6 +18,8 @@
 
 Aplicação de e-commerce com foco em robustez de fluxo (auth, checkout, admin), segurança e qualidade de entrega.
 
+Identidade visual própria e clean: branco, preto e azul, com movimento de scroll suave e respeito a `prefers-reduced-motion`. A vitrine pública mostra produto, preço e pedido sem dificuldade.
+
 ## Demo
 
 - Live: `https://projeto-site-mansao-maromba.vercel.app/`
