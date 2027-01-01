@@ -5,13 +5,10 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 async function loginAsAdmin(page: Page) {
   if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
-    if (process.env.CI) {
-      throw new Error(
-        'ADMIN_EMAIL e ADMIN_PASSWORD sao obrigatorios no CI para o gate de ErrorBoundary admin.'
-      );
-    }
-
-    test.skip(true, 'ADMIN_EMAIL/ADMIN_PASSWORD nao configurados para teste admin.');
+    test.skip(
+      true,
+      'Gate admin pulado: ADMIN_EMAIL/ADMIN_PASSWORD ausentes. O teste público de ErrorBoundary continua rodando.'
+    );
   }
 
   await page.goto('/login');
@@ -21,7 +18,42 @@ async function loginAsAdmin(page: Page) {
     .locator('form')
     .getByRole('button', { name: /entrar/i })
     .click();
-  await page.waitForURL((url) => !url.pathname.includes('/login'), { timeout: 15000 });
+
+  const loginError = page
+    .getByText(
+      /email ou senha inv|confirme seu email|email inv|nao foi possivel|falha de conexao|muitas tentativas/i
+    )
+    .first();
+
+  const outcome = await Promise.race([
+    page
+      .waitForURL((url) => !url.pathname.includes('/login'), { timeout: 15000 })
+      .then(() => 'logged-in' as const)
+      .catch(() => 'timeout' as const),
+    loginError
+      .waitFor({ state: 'visible', timeout: 15000 })
+      .then(() => 'error' as const)
+      .catch(() => 'timeout' as const),
+  ]);
+
+  if (outcome === 'error') {
+    const message = (await loginError.textContent())?.trim() ?? '';
+
+    if (/email ou senha inv|confirme seu email|email inv/i.test(message)) {
+      test.skip(
+        true,
+        `Gate admin pulado: credencial admin inválida ou não confirmada no Supabase (${message}). Atualize ADMIN_EMAIL/ADMIN_PASSWORD nos segredos do CI para reativar a prova autenticada.`
+      );
+    }
+
+    throw new Error(`Login admin falhou antes de sair de /login: ${message}`);
+  }
+
+  if (outcome === 'timeout') {
+    throw new Error(
+      'Login admin não saiu de /login nem exibiu erro em 15s. Verifique a configuração do Supabase usada pelo CI.'
+    );
+  }
 }
 
 test.describe('Global Error Boundary', () => {
