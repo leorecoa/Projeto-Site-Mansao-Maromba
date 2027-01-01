@@ -18,7 +18,7 @@ const Footer: React.FC<FooterProps> = ({ activeTheme }) => {
                 src="https://i.imgur.com/2CMQ6GJ.png"
                 alt="Mansão Maromba Logo"
                 className="w-12 h-12 object-contain"
-                />
+              />
               <span className="font-syncopate font-bold text-xl tracking-tighter">
                 MANSÃO MAROMBA
               </span>
