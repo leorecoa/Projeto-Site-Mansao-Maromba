@@ -1,4 +1,4 @@
-﻿# Mansao Maromba - E-commerce Full Stack
+# Mansão Maromba - E-commerce Full Stack
 
 <div align="center">
 
@@ -14,22 +14,22 @@
 
 </div>
 
-## Overview
+## Visão geral
 
-Aplicacao de e-commerce com foco em robustez de fluxo (auth, checkout, admin), seguranca e qualidade de entrega.
+Aplicação de e-commerce com foco em robustez de fluxo (auth, checkout, admin), segurança e qualidade de entrega.
 
 ## Demo
 
 - Live: `https://projeto-site-mansao-maromba.vercel.app/`
-- Repository: `https://github.com/leorecoa/Projeto-Site-Mansao-Maromba`
+- Repositório: `https://github.com/leorecoa/Projeto-Site-Mansao-Maromba`
 
-## Architectural Decisions
+## Decisões de arquitetura
 
 - Supabase como backend para reduzir boilerplate sem perder controle SQL.
 - Checkout via RPC SQL (`create_order`) para atomicidade transacional.
-- RLS + RBAC para isolamento de acesso e protecao da area admin.
-- Edge Functions para operacoes sensiveis e integracoes externas.
-- ErrorBoundary global para resiliencia da UI.
+- RLS + RBAC para isolamento de acesso e proteção da área administrativa.
+- Edge Functions para operações sensíveis e integrações externas.
+- ErrorBoundary global para resiliência da UI.
 
 ## Stack
 
@@ -50,63 +50,63 @@ Aplicacao de e-commerce com foco em robustez de fluxo (auth, checkout, admin), s
 - Supabase Storage
 - Supabase Edge Functions (`process-order`, `payment-webhook`, `send-email`)
 
-## Features
+## Funcionalidades
 
-### Autenticacao
+### Autenticação
 
 - Login por email/senha.
 - Login com Google OAuth.
 - Callback OAuth endurecido (tratamento de erro e redirect).
-- Fluxo de login ajustado para reduzir latencia percebida.
+- Fluxo de login ajustado para reduzir latência percebida.
 - Cadastro com feedback robusto e tratamento de erros comuns.
 
 ### Loja e checkout
 
-- Catalogo e detalhes de produto.
-- Carrinho com persistencia local.
-- Checkout com criacao de pedido via RPC SQL (`create_order`).
-- Validacao de estoque no backend.
-- Pagina de sucesso com `orderId`.
+- Catálogo e detalhes de produto.
+- Carrinho com persistência local.
+- Checkout com criação de pedido via RPC SQL (`create_order`).
+- Validação de estoque no backend.
+- Página de sucesso com `orderId`.
 
 ### Admin
 
 - Rotas protegidas para admins.
 - CRUD de produtos.
-- Upload de imagem com validacao de tipo/tamanho e bucket configuravel.
-- Gestao de pedidos.
+- Upload de imagem com validação de tipo/tamanho e bucket configurável.
+- Gestão de pedidos.
 
-### UX e resiliencia
+### UX e resiliência
 
-- Paginas institucionais: Termos, Privacidade, FAQ.
-- Pagina 404 e pagina de erro.
+- Páginas institucionais: Termos, Privacidade, FAQ.
+- Página 404 e página de erro.
 - ErrorBoundary global para falhas inesperadas na UI.
 
-## Security
+## Segurança
 
-- RBAC para area admin (`user_profiles.role`).
-- Service role restrita ao backend/edge (nao usar no frontend).
-- Webhook com validacao de assinatura.
-- Sanitizacao/validacao de entrada e tratamento de erro consistente.
+- RBAC para área administrativa (`user_profiles.role`).
+- Service role restrita ao backend/edge (não usar no frontend).
+- Webhook com validação de assinatura.
+- Sanitização/validação de entrada e tratamento de erro consistente.
 
-## Quality
+## Qualidade
 
 ### Testes locais
 
 - Unit/integration: `npm test`
 - E2E: `npm run test:e2e`
 
-### Qualidade de codigo local
+### Qualidade de código local
 
 - Lint: `npm run lint`
 - Format check: `npm run format:check`
 - Environment guard: `npm run env:check`
 - Secrets scan: `npm run secrets:scan`
 
-### Convencao de commits
+### Convenção de commits
 
 - Commit messages validadas com Commitlint (`@commitlint/config-conventional`).
 - Hook `commit-msg` via Husky executa: `npx --no -- commitlint --edit "$1"`.
-- Use formato Conventional Commits, ex.: `feat: adiciona validacao de checkout`.
+- Use formato Conventional Commits, ex.: `feat: adiciona validação de checkout`.
 
 ### CI
 
@@ -114,22 +114,22 @@ Workflow em `.github/workflows/ci.yml`:
 
 - lint + format check + env check + secrets scan + type-check + build
 - testes com cobertura (`npm run test:coverage`)
-- gate E2E de checkout critico
+- gate E2E de checkout crítico
 - gate E2E de ErrorBoundary (com artifact do Playwright)
 
 ## Setup
 
-### 1) Instalar dependencias
+### 1) Instalar dependências
 
 ```bash
 npm install
 ```
 
-### 2) Variaveis de ambiente
+### 2) Variáveis de ambiente
 
 Crie `.env` baseado em `.env.example`.
 
-Minimo para rodar frontend:
+Mínimo para rodar frontend:
 
 ```env
 VITE_SUPABASE_URL=...
@@ -167,33 +167,33 @@ npm run test:coverage
 npm run test:e2e
 ```
 
-## Documentation
+## Documentação
 
-- Indice geral: `docs/README.md`
+- Índice geral: `docs/README.md`
 - Arquitetura: `docs/architecture/TECHNICAL_DEEP_DIVE.md`
 - Backend e Supabase: `docs/backend/`
 - DevOps e ambientes: `docs/devops/`
 - Testes: `docs/testing/`
 - Analytics: `docs/analytics/`
 
-## Limits
+## Limites
 
-- Parte do pagamento ainda esta simplificada e deve evoluir para confirmacao full webhook-first.
+- Parte do pagamento ainda está simplificada e deve evoluir para confirmação full webhook-first.
 - Observabilidade pode evoluir com stack dedicada (ex.: Sentry + painel de funil).
 
-## AI Use
+## Uso de IA
 
-Uso de AI como ferramenta de aceleracao em analise, implementacao e revisao, mantendo responsabilidade integral sobre arquitetura e decisoes criticas.
+Uso de AI como ferramenta de aceleração em análise, implementação e revisão, mantendo responsabilidade integral sobre arquitetura e decisões críticas.
 
-## Author
+## Autor
 
-- Leandro Jesse
+- Leandro Jessé
 - GitHub: `leorecoa`
 
-## License
+## Licença
 
-Projeto para portfolio e estudo. Defina uma licenca explicita se for abrir contribuicao publica.
+Projeto de portfólio e estudo. Nenhuma licença de uso, cópia, modificação ou distribuição é concedida por este repositório.
 
 ---
 
-Se quiser contexto de arquitetura para entrevista senior, leia `docs/architecture/TECHNICAL_DEEP_DIVE.md`.
+Se quiser contexto de arquitetura para entrevista sênior, leia `docs/architecture/TECHNICAL_DEEP_DIVE.md`.
