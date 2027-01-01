@@ -46,7 +46,10 @@ const Hero: React.FC<HeroProps> = ({ products, activeIndex, setActiveIndex }) =>
   const parallax = reducedMotion ? 0 : Math.min(scrollY * 0.08, 64);
 
   return (
-    <section id="hero" className="relative overflow-hidden bg-white pt-28 sm:pt-36 pb-16 sm:pb-24">
+    <section
+      id="hero"
+      className="relative overflow-hidden bg-white pt-28 sm:pt-36 pb-16 sm:pb-24"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 right-[-10%] h-96 w-96 rounded-full bg-blue-50"
