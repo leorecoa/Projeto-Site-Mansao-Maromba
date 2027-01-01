@@ -113,7 +113,8 @@ Aplicação de e-commerce com foco em robustez de fluxo (auth, checkout, admin),
 Workflow em `.github/workflows/ci.yml`:
 
 - lint + format check + env check + secrets scan + type-check + build
-- testes com cobertura (`npm run test:coverage`)
+- testes com cobertura dos módulos unitários (`npm run test:coverage`); o restante da interface é coberto pelos gates E2E
+- preview da Vercel pelo workflow somente quando os segredos da Vercel estão configurados; sem eles, o preview nativo da Vercel continua valendo
 - gate E2E de checkout crítico
 - gate E2E de ErrorBoundary (com artifact do Playwright)
 
