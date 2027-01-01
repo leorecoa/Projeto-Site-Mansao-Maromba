@@ -41,7 +41,8 @@ const Hero: React.FC<HeroProps> = ({ products, activeIndex, setActiveIndex }) =>
   if (!activeProduct) return null;
 
   const handleNext = () => setActiveIndex((activeIndex + 1) % products.length);
-  const handlePrev = () => setActiveIndex((activeIndex - 1 + products.length) % products.length);
+  const handlePrev = () =>
+    setActiveIndex((activeIndex - 1 + products.length) % products.length);
   const parallax = reducedMotion ? 0 : Math.min(scrollY * 0.08, 64);
 
   return (

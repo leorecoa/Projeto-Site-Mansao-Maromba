@@ -60,10 +60,24 @@
         min-height: 100vh;
         min-height: -webkit-fill-available;
       }
-      html { height: -webkit-fill-available; scroll-behavior: smooth; }
-      * { -webkit-overflow-scrolling: touch; box-sizing: border-box; }
-      button, a { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; }
-      img { -webkit-user-drag: none; user-drag: none; }
+      html {
+        height: -webkit-fill-available;
+        scroll-behavior: smooth;
+      }
+      * {
+        -webkit-overflow-scrolling: touch;
+        box-sizing: border-box;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        user-select: none;
+      }
+      img {
+        -webkit-user-drag: none;
+        user-drag: none;
+      }
       @supports (padding: max(0px)) {
         body {
           padding-left: env(safe-area-inset-left);
@@ -72,39 +86,90 @@
         }
       }
       @media (orientation: landscape) and (max-height: 500px) {
-        section { min-height: auto; }
+        section {
+          min-height: auto;
+        }
       }
       @media (hover: none) and (pointer: coarse) {
-        button:hover { transform: none; }
-        button:active { transform: scale(0.97); }
+        button:hover {
+          transform: none;
+        }
+        button:active {
+          transform: scale(0.97);
+        }
       }
-      .font-syncopate { font-family: 'Syncopate', sans-serif; }
-      ::-webkit-scrollbar { width: 6px; }
-      ::-webkit-scrollbar-track { background: var(--mansao-surface); }
-      ::-webkit-scrollbar-thumb { background: #c3cede; border-radius: 10px; }
+      .font-syncopate {
+        font-family: 'Syncopate', sans-serif;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--mansao-surface);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c3cede;
+        border-radius: 10px;
+      }
       .glass-card {
         background: #ffffff;
         border: 1px solid var(--mansao-border);
         box-shadow: 0 12px 32px rgba(11, 18, 32, 0.06);
       }
       @keyframes float {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-12px); }
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
       }
-      .animate-float { animation: float 6s ease-in-out infinite; }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
       @keyframes splash-fade-out {
-        from { opacity: 1; }
-        to { opacity: 0; }
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+        }
       }
-      .fade-out { animation: splash-fade-out 0.5s forwards; }
-      .perspective-stage { perspective: 1500px; transform-style: preserve-3d; }
-      .no-scrollbar::-webkit-scrollbar { display: none; }
-      .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.21, 1, 0.32, 1); }
-      .reveal-visible { opacity: 1; transform: translateY(0); }
+      .fade-out {
+        animation: splash-fade-out 0.5s forwards;
+      }
+      .perspective-stage {
+        perspective: 1500px;
+        transform-style: preserve-3d;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s cubic-bezier(0.21, 1, 0.32, 1);
+      }
+      .reveal-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
       @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        .animate-float, .fade-out { animation: none; }
-        .reveal { opacity: 1; transform: none; transition: none; }
+        html {
+          scroll-behavior: auto;
+        }
+        .animate-float,
+        .fade-out {
+          animation: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
       }
     </style>
   </head>
