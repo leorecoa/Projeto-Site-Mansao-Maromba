@@ -124,6 +124,15 @@ Workflow em `.github/workflows/ci.yml`:
 - gate E2E de checkout crítico
 - gate E2E de ErrorBoundary (com artifact do Playwright); a prova pública sempre roda e a prova admin pula nomeada somente se a credencial admin estiver ausente, inválida ou não confirmada, ou se a autenticação ficar sem resposta/indisponível no Supabase
 
+### CD
+
+Workflow em `.github/workflows/cd.yml`, a cada push na `main`:
+
+- quality gate (type-check, testes unitários e build) antes de qualquer deploy
+- Edge Functions (`send-email`, `payment-webhook`, `process-order`) publicadas com Supabase CLI em versão fixada e `supabase/config.toml` no repositório
+- preflight na Management API do Supabase antes de publicar as funções: segredo ausente, token inválido/expirado, referência de projeto não encontrada ou projeto não ativo pulam nomeados com aviso no log, sem bloquear o deploy do frontend; erro de código/bundle da função continua falhando o CD
+- frontend publicado na Vercel depois das funções
+
 ## Setup
 
 ### 1) Instalar dependências
