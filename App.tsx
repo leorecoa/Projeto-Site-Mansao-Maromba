@@ -63,7 +63,11 @@ export default function App() {
 
     async function fetchProducts() {
       try {
-        const { data, error } = await supabase.from('products').select('*').order('name');
+        const query = supabase.from('products').select('*').order('name');
+        const timeout = new Promise<never>((_, reject) => {
+          setTimeout(() => reject(new Error('Tempo limite ao carregar produtos')), 5000);
+        });
+        const { data, error } = await Promise.race([query, timeout]);
 
         if (error) throw error;
         if (!mounted) return;
