@@ -161,7 +161,7 @@ export default function AuthCallback() {
       <div className="text-center max-w-sm px-4">
         <img
           src={AUTH_LOGO_URL}
-          alt="Mansao Maromba"
+          alt="MostraLoja"
           className="w-14 h-14 object-cover mx-auto mb-4"
         />
         <div className="w-10 h-10 border-2 border-yellow-400 border-t-transparent rounded-full animate-spin mx-auto mb-4" />

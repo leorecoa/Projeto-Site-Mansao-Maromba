@@ -29,7 +29,7 @@ export function usePayment() {
 
       if (method === 'pix') {
         const pixCode =
-          '00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000520400005303986540510.005802BR5913Mansao Maromba6008Sao Paulo62070503***6304E2CA';
+          '00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000520400005303986540510.005802BR5911MostraLoja6008Sao Paulo62070503***6304E2CA';
 
         const { error: updateError } = await supabase
           .from('orders')

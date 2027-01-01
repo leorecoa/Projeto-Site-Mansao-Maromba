@@ -4,19 +4,19 @@
 
 @layer base {
   :root {
-    --mansao-bg: #ffffff;
-    --mansao-surface: #f6f8fc;
-    --mansao-ink: #0b1220;
-    --mansao-muted: #5b6b82;
-    --mansao-accent: #2563eb;
-    --mansao-accent-strong: #1d4ed8;
-    --mansao-border: #e2e8f0;
+    --mostraloja-bg: #ffffff;
+    --mostraloja-surface: #f6f8fc;
+    --mostraloja-ink: #0b1220;
+    --mostraloja-muted: #5b6b82;
+    --mostraloja-accent: #2563eb;
+    --mostraloja-accent-strong: #1d4ed8;
+    --mostraloja-border: #e2e8f0;
   }
 
   body {
     @apply m-0 p-0 overflow-x-hidden;
-    background-color: var(--mansao-bg);
-    color: var(--mansao-ink);
+    background-color: var(--mostraloja-bg);
+    color: var(--mostraloja-ink);
     font-family: 'Inter', sans-serif;
   }
 
@@ -24,7 +24,7 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--mansao-surface);
+    background: var(--mostraloja-surface);
   }
   ::-webkit-scrollbar-thumb {
     background: #c3cede;
@@ -39,7 +39,7 @@
 
   .glass-card {
     background: #ffffff;
-    border: 1px solid var(--mansao-border);
+    border: 1px solid var(--mostraloja-border);
     box-shadow: 0 12px 32px rgba(11, 18, 32, 0.06);
   }
 }
@@ -125,7 +125,7 @@
 
   .splash-progress {
     width: 48%;
-    background: var(--mansao-accent);
+    background: var(--mostraloja-accent);
     animation: splash-progress-run 1.9s ease-in-out infinite;
   }
 

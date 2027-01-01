@@ -27,7 +27,7 @@ interface EmailOrderData {
 
 const emailTemplates = {
   order_confirmed: (order: EmailOrderData) => ({
-    subject: `✅ Pedido #${order.id.slice(0, 8)} Confirmado - Mansão Maromba`,
+    subject: `✅ Pedido #${order.id.slice(0, 8)} Confirmado - MostraLoja`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h1 style="color: #EAB308;">🎉 Pedido Confirmado!</h1>
@@ -42,13 +42,13 @@ const emailTemplates = {
         </div>
 
         <p>Você receberá um email quando seu pedido for enviado.</p>
-        <p>Obrigado por comprar na Mansão Maromba! 🏋️‍♂️</p>
+        <p>Obrigado por comprar na MostraLoja! </p>
       </div>
     `,
   }),
 
   order_shipped: (order: EmailOrderData) => ({
-    subject: `📦 Pedido #${order.id.slice(0, 8)} Enviado - Mansão Maromba`,
+    subject: `📦 Pedido #${order.id.slice(0, 8)} Enviado - MostraLoja`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h1 style="color: #EAB308;">📦 Pedido Enviado!</h1>
@@ -62,7 +62,7 @@ const emailTemplates = {
         </div>
 
         <p>Acompanhe seu pedido em tempo real no nosso site.</p>
-        <p>Obrigado por comprar na Mansão Maromba! 🏋️‍♂️</p>
+        <p>Obrigado por comprar na MostraLoja! </p>
       </div>
     `,
   }),
@@ -81,7 +81,7 @@ const emailTemplates = {
         </div>
 
         <p>Por favor, tente novamente ou entre em contato conosco.</p>
-        <p>Equipe Mansão Maromba</p>
+        <p>Equipe MostraLoja</p>
       </div>
     `,
   }),
@@ -100,7 +100,7 @@ const emailTemplates = {
         </div>
 
         <p>O valor será creditado na mesma forma de pagamento utilizada.</p>
-        <p>Equipe Mansão Maromba</p>
+        <p>Equipe MostraLoja</p>
       </div>
     `,
   }),
@@ -143,7 +143,7 @@ serve(async (req) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: 'Mansão Maromba <noreply@mansaomaromba.com>',
+          from: 'MostraLoja <noreply@mostraloja.com>',
           to: order.customer_email,
           subject: template.subject,
           html: template.html,

@@ -15,12 +15,12 @@ const Footer: React.FC<FooterProps> = ({ activeTheme }) => {
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2 mb-6">
               <img
-                src="https://i.imgur.com/2CMQ6GJ.png"
-                alt="Mansão Maromba Logo"
+                src="/favicon.svg"
+                alt="MostraLoja Logo"
                 className="w-12 h-12 object-contain"
               />
               <span className="font-syncopate font-bold text-xl tracking-tighter">
-                MANSÃO MAROMBA
+                MOSTRALOJA
               </span>
             </div>
             <p className="text-gray-500 text-sm leading-relaxed mb-6">
@@ -106,7 +106,7 @@ const Footer: React.FC<FooterProps> = ({ activeTheme }) => {
         </div>
         <div className="pt-8 border-t border-slate-200 text-center">
           <p className="text-xs text-slate-500 font-bold uppercase tracking-widest">
-            © {new Date().getFullYear()} MANSÃO MAROMBA DISTRIBUIDORA.
+            © {new Date().getFullYear()} MOSTRALOJA DISTRIBUIDORA.
           </p>
         </div>
       </div>

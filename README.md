@@ -1,4 +1,4 @@
-# Mansão Maromba - E-commerce Full Stack
+# MostraLoja — sua loja bonita num link
 
 <div align="center">
 
@@ -16,7 +16,7 @@
 
 ## Visão geral
 
-Aplicação de e-commerce com foco em robustez de fluxo (auth, checkout, admin), segurança e qualidade de entrega.
+SaaS de vitrine para o dono montar a loja sem dificuldade: foto, preço e produtos em telas simples; cliente vê a vitrine e pede pelo WhatsApp. Base reaproveitada com auth, checkout, admin, segurança e qualidade de entrega.
 
 Identidade visual própria e clean: branco, preto e azul, com movimento de scroll suave e respeito a `prefers-reduced-motion`. A vitrine pública mostra produto, preço e pedido sem dificuldade.
 

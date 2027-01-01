@@ -25,7 +25,7 @@ const MapSection: React.FC<MapSectionProps> = ({ activeTheme }) => {
             </div>
             <div className="flex gap-4">
               <Instagram style={{ color: activeTheme.primary }} />
-              <span className="text-slate-700">@mansaomaromba</span>
+              <span className="text-slate-700">@mostraloja</span>
             </div>
           </div>
           <button className="flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 py-4 font-bold text-white transition hover:bg-blue-700">
