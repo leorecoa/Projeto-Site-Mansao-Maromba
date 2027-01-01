@@ -274,4 +274,4 @@ if (req.method === 'OPTIONS') {
 
 ---
 
-**Desenvolvido com para Mansao Maromba**
+**Desenvolvido com para MostraLoja**

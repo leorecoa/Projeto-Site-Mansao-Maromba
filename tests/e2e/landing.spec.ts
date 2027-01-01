@@ -7,7 +7,7 @@ test.describe('Landing Page', () => {
   });
 
   test('should load homepage', async ({ page }) => {
-    await expect(page).toHaveTitle(/Mansão Maromba/i);
+    await expect(page).toHaveTitle(/MostraLoja/i);
   });
 
   test('should display navbar', async ({ page }) => {

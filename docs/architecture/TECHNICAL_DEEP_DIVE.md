@@ -1,4 +1,4 @@
-﻿# Arquitetura tecnica - Mansao Maromba
+﻿# Arquitetura tecnica - MostraLoja
 
 ## 1. Contexto e objetivos
 

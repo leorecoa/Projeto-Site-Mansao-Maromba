@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Navegação Básica', () => {
   test('deve carregar a home page', async ({ page }) => {
     await page.goto('http://localhost:5174');
-    await expect(page).toHaveTitle(/Mansão Maromba/i);
+    await expect(page).toHaveTitle(/MostraLoja/i);
     console.log('✅ Home page carregada');
   });
 
@@ -16,7 +16,7 @@ test.describe('Navegação Básica', () => {
 
   test('deve voltar para home ao clicar no logo', async ({ page }) => {
     await page.goto('http://localhost:5174/login');
-    await page.click('img[alt="Mansão Maromba"]');
+    await page.click('img[alt="MostraLoja"]');
     await expect(page).toHaveURL('http://localhost:5174/');
     console.log('✅ Navegação para / funcionando');
   });

@@ -94,7 +94,7 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-bold text-white mb-4">8. Contato</h2>
             <p>
               Se você tiver alguma dúvida sobre esta Política de Privacidade, entre em contato
-              conosco pelo email privacidade@mansaomaromba.com.
+              conosco pelo email privacidade@mostraloja.com.
             </p>
           </section>
         </div>

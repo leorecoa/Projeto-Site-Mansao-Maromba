@@ -16,7 +16,7 @@
 1. Acesse: https://analytics.google.com
 2. Clique em "Comecar a medir"
 3. Crie uma conta
-4. Crie uma propriedade (nome: "Mansao Maromba")
+4. Crie uma propriedade (nome: "MostraLoja")
 5. Configure o fluxo de dados da Web
 6. Copie o **Measurement ID** (formato: `G-XXXXXXXXXX`)
 

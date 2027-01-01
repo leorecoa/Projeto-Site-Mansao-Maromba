@@ -22,9 +22,9 @@ export default function TermsPage() {
           <section className="bg-zinc-900 p-6 rounded-xl border border-white/10">
             <h2 className="text-xl font-bold text-white mb-4">1. Aceitação dos Termos</h2>
             <p>
-              Ao acessar e usar o site da Mansão Maromba, você concorda em cumprir e ficar vinculado
-              aos seguintes termos e condições de uso. Se você não concordar com qualquer parte
-              destes termos, você não deve usar nosso site.
+              Ao acessar e usar o site da MostraLoja, você concorda em cumprir e ficar vinculado aos
+              seguintes termos e condições de uso. Se você não concordar com qualquer parte destes
+              termos, você não deve usar nosso site.
             </p>
           </section>
 
@@ -42,8 +42,8 @@ export default function TermsPage() {
             <h2 className="text-xl font-bold text-white mb-4">3. Propriedade Intelectual</h2>
             <p>
               Todo o conteúdo incluído neste site, como texto, gráficos, logotipos, ícones, imagens,
-              clipes de áudio, downloads digitais e compilações de dados, é propriedade da Mansão
-              Maromba ou de seus fornecedores de conteúdo e protegido pelas leis de direitos
+              clipes de áudio, downloads digitais e compilações de dados, é propriedade da
+              MostraLoja ou de seus fornecedores de conteúdo e protegido pelas leis de direitos
               autorais.
             </p>
           </section>
@@ -70,9 +70,9 @@ export default function TermsPage() {
           <section className="bg-zinc-900 p-6 rounded-xl border border-white/10">
             <h2 className="text-xl font-bold text-white mb-4">6. Limitação de Responsabilidade</h2>
             <p>
-              A Mansão Maromba não será responsável por quaisquer danos diretos, indiretos,
-              incidentais, punitivos ou consequentes decorrentes do uso deste site ou de qualquer
-              produto adquirido através dele.
+              A MostraLoja não será responsável por quaisquer danos diretos, indiretos, incidentais,
+              punitivos ou consequentes decorrentes do uso deste site ou de qualquer produto
+              adquirido através dele.
             </p>
           </section>
 
@@ -90,7 +90,7 @@ export default function TermsPage() {
             <p>
               Se você tiver alguma dúvida sobre estes Termos de Uso, entre em contato conosco
               através dos canais de atendimento disponíveis no site ou pelo email
-              suporte@mansaomaromba.com.
+              suporte@mostraloja.com.
             </p>
           </section>
         </div>

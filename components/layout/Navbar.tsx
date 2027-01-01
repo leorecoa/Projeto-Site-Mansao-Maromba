@@ -32,12 +32,12 @@ export default function Navbar({ theme }: NavbarProps) {
             onClick={() => navigate('/')}
           >
             <img
-              src="https://i.imgur.com/2CMQ6GJ.png"
-              alt="Mansão Maromba"
+              src="/favicon.svg"
+              alt="MostraLoja"
               className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg"
             />
             <span className="font-syncopate font-bold text-slate-900 tracking-wider hidden md:block">
-              MANSÃO <span style={{ color: primaryColor }}>MAROMBA</span>
+              MOSTRA<span style={{ color: primaryColor }}>LOJA</span>
             </span>
           </div>
 

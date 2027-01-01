@@ -1,7 +1,7 @@
 # Configuração do Supabase CLI para as Edge Functions deste repositório.
 # A referência real do projeto vem do segredo SUPABASE_PROJECT_REF no CD;
 # project_id aqui é apenas o identificador local do CLI.
-project_id = "mansao-maromba"
+project_id = "mostraloja"
 
 [functions.send-email]
 verify_jwt = true

@@ -47,7 +47,10 @@ export default function LoginPage() {
         setPassword('');
         setLoading(false);
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
         if (error) throw error;
         navigate(redirectPath, { replace: true });
       }
@@ -168,7 +171,7 @@ export default function LoginPage() {
           <div className="text-center mb-6 sm:mb-8">
             <img
               src={AUTH_LOGO_URL}
-              alt="Mansão Maromba Logo"
+              alt="MostraLoja Logo"
               className="w-16 h-16 sm:w-20 sm:h-20 object-cover mx-auto mb-3 sm:mb-4 shadow-lg shadow-yellow-400/20"
               style={{ borderRadius: 0 }}
             />
@@ -178,7 +181,7 @@ export default function LoginPage() {
                 textShadow: '0 0 14px rgba(250, 204, 21, 0.55), 0 0 28px rgba(34, 211, 238, 0.25)',
               }}
             >
-              Mansão Maromba
+              MostraLoja
             </h1>
             <p className="text-gray-400 text-sm sm:text-base flex items-center justify-center gap-2">
               <Sparkles className="w-4 h-4 text-yellow-400" />

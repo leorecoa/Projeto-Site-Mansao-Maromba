@@ -13,8 +13,8 @@ const AboutSection: React.FC<AboutSectionProps> = ({ activeTheme: _activeTheme }
           Sobre a loja
         </h2>
         <p className="max-w-3xl text-xl leading-relaxed text-slate-600">
-          A Mansão Maromba monta a vitrine da loja de forma simples: produtos com foto, preço claro
-          e pedido sem dificuldade para o cliente.
+          A MostraLoja monta a vitrine da loja de forma simples: produtos com foto, preço claro e
+          pedido sem dificuldade para o cliente.
         </p>
       </div>
     </section>

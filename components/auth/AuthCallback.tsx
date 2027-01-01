@@ -57,7 +57,9 @@ export default function AuthCallback() {
           setStatus(readableError);
           setTimeout(
             () =>
-              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
+              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+                replace: true,
+              }),
             2500
           );
           return;
@@ -112,7 +114,9 @@ export default function AuthCallback() {
           setStatus('Nao foi possivel concluir o login. Tente novamente.');
           setTimeout(
             () =>
-              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
+              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+                replace: true,
+              }),
             2500
           );
           return;
@@ -124,7 +128,9 @@ export default function AuthCallback() {
           setStatus(mapAuthErrorMessage(error));
           setTimeout(
             () =>
-              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
+              navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+                replace: true,
+              }),
             2500
           );
           return;
@@ -141,13 +147,19 @@ export default function AuthCallback() {
 
         setStatus('Nao foi possivel concluir o login.');
         setTimeout(
-          () => navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
+          () =>
+            navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+              replace: true,
+            }),
           2500
         );
       } catch (err) {
         setStatus(mapAuthErrorMessage(err));
         setTimeout(
-          () => navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, { replace: true }),
+          () =>
+            navigate(`/login?redirect=${encodeURIComponent(redirectPath)}`, {
+              replace: true,
+            }),
           2500
         );
       }
@@ -159,11 +171,7 @@ export default function AuthCallback() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-black">
       <div className="text-center max-w-sm px-4">
-        <img
-          src={AUTH_LOGO_URL}
-          alt="Mansao Maromba"
-          className="w-14 h-14 object-cover mx-auto mb-4"
-        />
+        <img src={AUTH_LOGO_URL} alt="MostraLoja" className="w-14 h-14 object-cover mx-auto mb-4" />
         <div className="w-10 h-10 border-2 border-yellow-400 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
         <p className="text-gray-300 text-sm">{status}</p>
       </div>

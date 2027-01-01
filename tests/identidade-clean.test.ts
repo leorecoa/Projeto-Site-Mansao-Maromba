@@ -11,6 +11,10 @@ const surfaces = [
   'components/layout/Footer.tsx',
   'sections/Hero/Hero.tsx',
   'sections/Products/ProductSection.tsx',
+  'metadata.json',
+  'components/auth/LoginPage.tsx',
+  'components/feedback/SplashScreen.tsx',
+  'pages/legal/TermsPage.tsx',
 ];
 
 const banned = [
@@ -32,6 +36,16 @@ describe('identidade visual clean', () => {
         expect(content, `${surface} não deve conter ${pattern}`).not.toContain(pattern);
       }
     }
+  });
+
+  it('não volta à identidade anterior', () => {
+    for (const surface of surfaces) {
+      const content = readFileSync(join(root, surface), 'utf8').toLowerCase();
+      expect(content, `${surface} sem marca anterior`).not.toContain('mansão');
+      expect(content, `${surface} sem marca anterior`).not.toContain('maromba');
+      expect(content, `${surface} sem marca anterior`).not.toContain('mansao');
+    }
+    expect(readFileSync(join(root, 'index.html'), 'utf8')).toContain('MostraLoja');
   });
 
   it('respeita movimento reduzido', () => {

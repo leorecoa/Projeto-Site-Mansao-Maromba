@@ -143,7 +143,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Meu fluxo', () => {
   test('should do something', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/Mansao Maromba/);
+    await expect(page).toHaveTitle(/MostraLoja/);
   });
 });
 ```

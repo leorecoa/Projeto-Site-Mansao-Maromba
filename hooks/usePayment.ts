@@ -22,14 +22,18 @@ export function usePayment() {
     const requestId = createRequestId('payment');
     setLoading(true);
     setError(null);
-    trackEvent('payment_started', { request_id: requestId, order_id: orderId, method });
+    trackEvent('payment_started', {
+      request_id: requestId,
+      order_id: orderId,
+      method,
+    });
 
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
       if (method === 'pix') {
         const pixCode =
-          '00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000520400005303986540510.005802BR5913Mansao Maromba6008Sao Paulo62070503***6304E2CA';
+          '00020126580014BR.GOV.BCB.PIX0136123e4567-e89b-12d3-a456-426614174000520400005303986540510.005802BR5911MostraLoja6008Sao Paulo62070503***6304E2CA';
 
         const { error: updateError } = await supabase
           .from('orders')
@@ -41,7 +45,10 @@ export function usePayment() {
 
         if (updateError) throw updateError;
 
-        trackEvent('payment_pix_pending', { request_id: requestId, order_id: orderId });
+        trackEvent('payment_pix_pending', {
+          request_id: requestId,
+          order_id: orderId,
+        });
         return { success: true, qrCode: pixCode };
       }
 
@@ -56,7 +63,11 @@ export function usePayment() {
 
       if (updateError) throw updateError;
 
-      trackEvent('payment_marked_paid', { request_id: requestId, order_id: orderId, method });
+      trackEvent('payment_marked_paid', {
+        request_id: requestId,
+        order_id: orderId,
+        method,
+      });
       return {
         success: true,
         paymentId: `PAY-${Math.random().toString(36).substr(2, 9).toUpperCase()}`,

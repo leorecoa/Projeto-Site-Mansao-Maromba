@@ -139,7 +139,7 @@ export default function OrdersPage() {
             <div className="bg-zinc-900 border border-white/10 rounded-xl p-12 text-center">
               <Package className="w-16 h-16 text-gray-600 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-white mb-2">Nenhum pedido encontrado</h3>
-              <p className="text-gray-400">Voce ainda nao fez nenhuma compra na Mansao Maromba.</p>
+              <p className="text-gray-400">Voce ainda nao fez nenhuma compra na MostraLoja.</p>
             </div>
           ) : (
             orders.map((order) => (

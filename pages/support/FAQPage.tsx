@@ -138,7 +138,7 @@ export default function FAQPage() {
           <h3 className="text-xl font-bold text-white mb-2">Ainda tem dúvidas?</h3>
           <p className="text-gray-400 mb-6">Nossa equipe de suporte está pronta para te ajudar.</p>
           <a
-            href="mailto:suporte@mansaomaromba.com"
+            href="mailto:suporte@mostraloja.com"
             className="inline-flex items-center justify-center px-6 py-3 bg-yellow-400 text-black font-bold rounded-lg hover:bg-yellow-500 transition-colors"
           >
             Fale Conosco
