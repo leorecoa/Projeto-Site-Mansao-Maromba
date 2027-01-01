@@ -159,32 +159,28 @@ RESEND_API_KEY=re_your_api_key
 **Stripe:**
 
 ```typescript
-import Stripe from "https://esm.sh/stripe@13.0.0";
+import Stripe from 'https://esm.sh/stripe@13.0.0';
 
-const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!);
-const signature = req.headers.get("stripe-signature")!;
-const webhookSecret = Deno.env.get("STRIPE_WEBHOOK_SECRET")!;
+const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!);
+const signature = req.headers.get('stripe-signature')!;
+const webhookSecret = Deno.env.get('STRIPE_WEBHOOK_SECRET')!;
 
-const event = stripe.webhooks.constructEvent(
-  await req.text(),
-  signature,
-  webhookSecret,
-);
+const event = stripe.webhooks.constructEvent(await req.text(), signature, webhookSecret);
 ```
 
 **Mercado Pago:**
 
 ```typescript
-import crypto from "https://deno.land/std@0.168.0/node/crypto.ts";
+import crypto from 'https://deno.land/std@0.168.0/node/crypto.ts';
 
-const signature = req.headers.get("x-signature")!;
-const secret = Deno.env.get("MP_WEBHOOK_SECRET")!;
+const signature = req.headers.get('x-signature')!;
+const secret = Deno.env.get('MP_WEBHOOK_SECRET')!;
 const body = await req.text();
 
-const hash = crypto.createHmac("sha256", secret).update(body).digest("hex");
+const hash = crypto.createHmac('sha256', secret).update(body).digest('hex');
 
 if (hash !== signature) {
-  throw new Error("Invalid signature");
+  throw new Error('Invalid signature');
 }
 ```
 
@@ -194,11 +190,11 @@ if (hash !== signature) {
 
 ```typescript
 // Importar apenas o necessario
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 // Reutilizar conexoes
 const supabase = createClient(url, key, {
-  db: { schema: "public" },
+  db: { schema: 'public' },
   auth: { persistSession: false },
 });
 ```
@@ -245,14 +241,13 @@ supabase secrets set KEY=value
 ```typescript
 // Adicionar headers CORS
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
 // Responder OPTIONS
-if (req.method === "OPTIONS") {
-  return new Response("ok", { headers: corsHeaders });
+if (req.method === 'OPTIONS') {
+  return new Response('ok', { headers: corsHeaders });
 }
 ```
 

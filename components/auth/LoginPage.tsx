@@ -1,33 +1,29 @@
-import React from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { supabase } from "../../services/supabase";
-import { Sparkles } from "lucide-react";
-import { useToast as useToastStore } from "../../store/useToast";
-import { mapAuthErrorMessage } from "../../utils/authErrors";
-import {
-  AUTH_LOGO_URL,
-  OAUTH_REDIRECT_STORAGE_KEY,
-  sanitizeRedirectPath,
-} from "./authShared";
-const LOGIN_PALETTE = ["#facc15", "#ef4444", "#22d3ee", "#ec4899"];
+import React from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { supabase } from '../../services/supabase';
+import { Sparkles } from 'lucide-react';
+import { useToast as useToastStore } from '../../store/useToast';
+import { mapAuthErrorMessage } from '../../utils/authErrors';
+import { AUTH_LOGO_URL, OAUTH_REDIRECT_STORAGE_KEY, sanitizeRedirectPath } from './authShared';
+const LOGIN_PALETTE = ['#facc15', '#ef4444', '#22d3ee', '#ec4899'];
 export default function LoginPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
+  const [email, setEmail] = React.useState('');
+  const [password, setPassword] = React.useState('');
   const [loading, setLoading] = React.useState(false);
-  const [error, setError] = React.useState("");
+  const [error, setError] = React.useState('');
   const [isSignUp, setIsSignUp] = React.useState(false);
   const { addToast } = useToastStore();
-  const redirectPath = sanitizeRedirectPath(searchParams.get("redirect"));
+  const redirectPath = sanitizeRedirectPath(searchParams.get('redirect'));
   const loginInputClass =
-    "w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400/50 focus:bg-white/10 transition-all";
+    'w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-yellow-400/50 focus:bg-white/10 transition-all';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (loading) return;
     setLoading(true);
-    setError("");
+    setError('');
 
     try {
       if (isSignUp) {
@@ -41,17 +37,14 @@ export default function LoginPage() {
         if (error) throw error;
 
         if (data.session) {
-          addToast("Cadastro e login concluidos com sucesso.", "success");
+          addToast('Cadastro e login concluidos com sucesso.', 'success');
           navigate(redirectPath, { replace: true });
           return;
         }
 
-        addToast(
-          "Cadastro realizado. Verifique seu email para confirmar a conta.",
-          "success",
-        );
+        addToast('Cadastro realizado. Verifique seu email para confirmar a conta.', 'success');
         setIsSignUp(false);
-        setPassword("");
+        setPassword('');
         setLoading(false);
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -70,7 +63,7 @@ export default function LoginPage() {
   const handleGoogleLogin = async () => {
     if (loading) return;
     setLoading(true);
-    setError("");
+    setError('');
 
     try {
       // Persist redirect target to avoid query-string mismatches in OAuth redirect URL allowlist.
@@ -81,12 +74,12 @@ export default function LoginPage() {
       }
 
       const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
+        provider: 'google',
         options: {
           redirectTo: `${window.location.origin}/auth/callback`,
           skipBrowserRedirect: false,
           queryParams: {
-            prompt: "select_account",
+            prompt: 'select_account',
           },
         },
       });
@@ -143,8 +136,8 @@ export default function LoginPage() {
         className="absolute inset-0 opacity-45 md:opacity-35"
         style={{
           background: `linear-gradient(120deg, ${LOGIN_PALETTE[0]}22, ${LOGIN_PALETTE[1]}1a, ${LOGIN_PALETTE[2]}1a, ${LOGIN_PALETTE[3]}1a)`,
-          backgroundSize: "220% 220%",
-          animation: "loginGradientFlow 14s ease infinite",
+          backgroundSize: '220% 220%',
+          animation: 'loginGradientFlow 14s ease infinite',
         }}
       />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(250,204,21,0.08)_0%,transparent_55%)]" />
@@ -153,23 +146,23 @@ export default function LoginPage() {
         className="absolute top-[-8rem] left-[8%] w-56 h-56 md:w-72 md:h-72 rounded-full blur-3xl"
         style={{
           backgroundColor: `${LOGIN_PALETTE[1]}33`,
-          animation: "loginFloat 7s ease-in-out infinite",
+          animation: 'loginFloat 7s ease-in-out infinite',
         }}
       />
       <div
         className="absolute top-[8%] right-[10%] w-64 h-64 md:w-80 md:h-80 rounded-full blur-3xl"
         style={{
           backgroundColor: `${LOGIN_PALETTE[2]}33`,
-          animation: "loginFloat 9s ease-in-out infinite",
-          animationDelay: "0.8s",
+          animation: 'loginFloat 9s ease-in-out infinite',
+          animationDelay: '0.8s',
         }}
       />
       <div
         className="absolute bottom-[-7rem] left-[26%] w-72 h-72 md:w-96 md:h-96 rounded-full blur-3xl"
         style={{
           backgroundColor: `${LOGIN_PALETTE[3]}22`,
-          animation: "loginFloat 10s ease-in-out infinite",
-          animationDelay: "1.4s",
+          animation: 'loginFloat 10s ease-in-out infinite',
+          animationDelay: '1.4s',
         }}
       />
 
@@ -185,15 +178,14 @@ export default function LoginPage() {
             <h1
               className="text-3xl sm:text-4xl font-bold font-syncopate bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-400 bg-clip-text text-transparent mb-2"
               style={{
-                textShadow:
-                  "0 0 14px rgba(250, 204, 21, 0.55), 0 0 28px rgba(34, 211, 238, 0.25)",
+                textShadow: '0 0 14px rgba(250, 204, 21, 0.55), 0 0 28px rgba(34, 211, 238, 0.25)',
               }}
             >
               MostraLoja
             </h1>
             <p className="text-gray-400 text-sm sm:text-base flex items-center justify-center gap-2">
               <Sparkles className="w-4 h-4 text-yellow-400" />
-              {isSignUp ? "Criar sua conta" : "Bem-vindo de volta"}
+              {isSignUp ? 'Criar sua conta' : 'Bem-vindo de volta'}
             </p>
           </div>
 
@@ -239,7 +231,7 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   className={loginInputClass}
                   placeholder="........"
-                  autoComplete={isSignUp ? "new-password" : "current-password"}
+                  autoComplete={isSignUp ? 'new-password' : 'current-password'}
                   required
                   minLength={6}
                 />
@@ -250,11 +242,10 @@ export default function LoginPage() {
                 disabled={loading}
                 className="w-full py-3 bg-gradient-to-r from-yellow-400 to-yellow-500 text-black font-bold rounded-xl hover:from-yellow-500 hover:to-yellow-600 transition-all disabled:opacity-50 shadow-lg shadow-yellow-400/20 hover:shadow-yellow-400/40"
                 style={{
-                  boxShadow:
-                    "0 0 20px rgba(250, 204, 21, 0.25), 0 0 34px rgba(34, 211, 238, 0.12)",
+                  boxShadow: '0 0 20px rgba(250, 204, 21, 0.25), 0 0 34px rgba(34, 211, 238, 0.12)',
                 }}
               >
-                {loading ? "Carregando..." : isSignUp ? "Cadastrar" : "Entrar"}
+                {loading ? 'Carregando...' : isSignUp ? 'Cadastrar' : 'Entrar'}
               </button>
             </form>
 
@@ -269,8 +260,7 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full py-3 bg-white/10 backdrop-blur-sm border border-white/10 text-white font-semibold rounded-xl hover:bg-white/20 hover:border-white/20 transition-all disabled:opacity-50 flex items-center justify-center gap-3 shadow-lg"
               style={{
-                boxShadow:
-                  "0 0 16px rgba(236, 72, 153, 0.18), 0 0 26px rgba(34, 211, 238, 0.14)",
+                boxShadow: '0 0 16px rgba(236, 72, 153, 0.18), 0 0 26px rgba(34, 211, 238, 0.14)',
               }}
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -299,9 +289,7 @@ export default function LoginPage() {
                 onClick={() => setIsSignUp(!isSignUp)}
                 className="text-yellow-400 hover:text-yellow-300 font-medium text-sm transition-colors"
               >
-                {isSignUp
-                  ? "Ja tem conta? Entrar"
-                  : "Nao tem conta? Cadastre-se"}
+                {isSignUp ? 'Ja tem conta? Entrar' : 'Nao tem conta? Cadastre-se'}
               </button>
             </div>
           </div>

@@ -3,21 +3,16 @@
 // Envia notificações por email (Resend/SendGrid)
 // ============================================
 
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
 interface EmailRequest {
-  type:
-    | "order_confirmed"
-    | "order_shipped"
-    | "payment_failed"
-    | "payment_refunded";
+  type: 'order_confirmed' | 'order_shipped' | 'payment_failed' | 'payment_refunded';
   order_id: string;
   payment_id?: string;
 }
@@ -62,7 +57,7 @@ const emailTemplates = {
         
         <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
           <h3>Informações de Rastreio</h3>
-          <p><strong>Código:</strong> ${order.tracking_code || "Em breve"}</p>
+          <p><strong>Código:</strong> ${order.tracking_code || 'Em breve'}</p>
           <p><strong>Previsão:</strong> 5-7 dias úteis</p>
         </div>
 
@@ -112,43 +107,43 @@ const emailTemplates = {
 };
 
 serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders });
   }
 
   try {
     const { type, order_id }: EmailRequest = await req.json();
 
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
+    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     // Buscar dados do pedido
     const { data: order, error } = await supabase
-      .from("orders")
-      .select("*")
-      .eq("id", order_id)
+      .from('orders')
+      .select('*')
+      .eq('id', order_id)
       .single();
 
     if (error || !order) {
-      throw new Error("Order not found");
+      throw new Error('Order not found');
     }
 
     // Gerar email
     const template = emailTemplates[type](order as EmailOrderData);
 
     // Enviar via Resend (ou SendGrid)
-    const resendApiKey = Deno.env.get("RESEND_API_KEY");
+    const resendApiKey = Deno.env.get('RESEND_API_KEY');
 
     if (resendApiKey) {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
         headers: {
           Authorization: `Bearer ${resendApiKey}`,
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: "MostraLoja <noreply@mostraloja.com>",
+          from: 'MostraLoja <noreply@mostraloja.com>',
           to: order.customer_email,
           subject: template.subject,
           html: template.html,
@@ -156,22 +151,19 @@ serve(async (req) => {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to send email");
+        throw new Error('Failed to send email');
       }
     }
 
-    return new Response(
-      JSON.stringify({ success: true, message: "Email sent" }),
-      {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 200,
-      },
-    );
+    return new Response(JSON.stringify({ success: true, message: 'Email sent' }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 200,
+    });
   } catch (error: unknown) {
-    console.error("Email error:", error);
-    const message = error instanceof Error ? error.message : "Unknown error";
+    console.error('Email error:', error);
+    const message = error instanceof Error ? error.message : 'Unknown error';
     return new Response(JSON.stringify({ success: false, error: message }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 400,
     });
   }

@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { supabase } from "../../services/supabase";
-import { useAuth } from "../../hooks/useAuth";
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { supabase } from '../../services/supabase';
+import { useAuth } from '../../hooks/useAuth';
 import {
   ArrowLeft,
   XCircle,
@@ -12,9 +12,9 @@ import {
   Clock,
   Truck,
   CreditCard,
-} from "lucide-react";
-import { useToast } from "../../store/useToast";
-import { logError } from "../../utils/logger";
+} from 'lucide-react';
+import { useToast } from '../../store/useToast';
+import { logError } from '../../utils/logger';
 
 interface OrderItem {
   id: string;
@@ -53,7 +53,7 @@ export default function OrdersPage() {
     async function fetchOrders() {
       try {
         const { data, error } = await supabase
-          .from("orders")
+          .from('orders')
           .select(
             `
           *,
@@ -66,16 +66,16 @@ export default function OrdersPage() {
               image_url
             )
           )
-        `,
+        `
           )
-          .eq("user_id", user!.id)
-          .order("created_at", { ascending: false });
+          .eq('user_id', user!.id)
+          .order('created_at', { ascending: false });
 
         if (error) throw error;
         if (data) setOrders(data as unknown as Order[]);
       } catch (error) {
-        logError("OrdersPage.fetchOrders", error);
-        addToast("Nao foi possivel carregar seus pedidos.", "error");
+        logError('OrdersPage.fetchOrders', error);
+        addToast('Nao foi possivel carregar seus pedidos.', 'error');
       } finally {
         setLoading(false);
       }
@@ -85,40 +85,32 @@ export default function OrdersPage() {
   }, [user, addToast]);
 
   const handleCancelOrder = async (orderId: string) => {
-    if (
-      !confirm(
-        "Tem certeza que deseja cancelar este pedido? Esta acao nao pode ser desfeita.",
-      )
-    ) {
+    if (!confirm('Tem certeza que deseja cancelar este pedido? Esta acao nao pode ser desfeita.')) {
       return;
     }
 
     setCancellingId(orderId);
 
     try {
-      const { data, error } = await supabase.rpc("cancel_order", {
+      const { data, error } = await supabase.rpc('cancel_order', {
         p_order_id: orderId,
-        p_reason: "Cancelado pelo cliente via painel",
+        p_reason: 'Cancelado pelo cliente via painel',
       });
 
       if (error) throw error;
 
       if (data && data.success) {
-        setOrders(
-          orders.map((o) =>
-            o.id === orderId ? { ...o, status: "cancelled" } : o,
-          ),
-        );
-        addToast("Pedido cancelado com sucesso.", "success");
+        setOrders(orders.map((o) => (o.id === orderId ? { ...o, status: 'cancelled' } : o)));
+        addToast('Pedido cancelado com sucesso.', 'success');
       } else {
         addToast(
-          `Nao foi possivel cancelar o pedido: ${data?.error || "erro desconhecido"}.`,
-          "error",
+          `Nao foi possivel cancelar o pedido: ${data?.error || 'erro desconhecido'}.`,
+          'error'
         );
       }
     } catch (err) {
-      logError("OrdersPage.handleCancelOrder", err);
-      addToast("Nao foi possivel processar o cancelamento.", "error");
+      logError('OrdersPage.handleCancelOrder', err);
+      addToast('Nao foi possivel processar o cancelamento.', 'error');
     } finally {
       setCancellingId(null);
     }
@@ -129,7 +121,7 @@ export default function OrdersPage() {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center gap-4 mb-6">
           <button
-            onClick={() => navigate("/")}
+            onClick={() => navigate('/')}
             className="p-2 hover:bg-white/10 rounded-full transition-colors"
           >
             <ArrowLeft className="text-yellow-400" />
@@ -146,12 +138,8 @@ export default function OrdersPage() {
           ) : orders.length === 0 ? (
             <div className="bg-zinc-900 border border-white/10 rounded-xl p-12 text-center">
               <Package className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-white mb-2">
-                Nenhum pedido encontrado
-              </h3>
-              <p className="text-gray-400">
-                Voce ainda nao fez nenhuma compra na MostraLoja.
-              </p>
+              <h3 className="text-xl font-bold text-white mb-2">Nenhum pedido encontrado</h3>
+              <p className="text-gray-400">Voce ainda nao fez nenhuma compra na MostraLoja.</p>
             </div>
           ) : (
             orders.map((order) => (
@@ -163,16 +151,14 @@ export default function OrdersPage() {
                   <div>
                     <p className="text-sm text-gray-400 flex items-center gap-2">
                       <Calendar className="w-4 h-4" />
-                      {new Date(order.created_at).toLocaleDateString()} as{" "}
+                      {new Date(order.created_at).toLocaleDateString()} as{' '}
                       {new Date(order.created_at).toLocaleTimeString()}
                     </p>
-                    <p className="text-xs text-gray-500 font-mono mt-1">
-                      ID: {order.id}
-                    </p>
+                    <p className="text-xs text-gray-500 font-mono mt-1">ID: {order.id}</p>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    {order.status === "pending" && (
+                    {order.status === 'pending' && (
                       <button
                         onClick={() => handleCancelOrder(order.id)}
                         disabled={cancellingId === order.id}
@@ -189,22 +175,22 @@ export default function OrdersPage() {
 
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1 ${
-                        order.status === "paid"
-                          ? "bg-green-500/20 text-green-400"
-                          : order.status === "pending"
-                            ? "bg-yellow-500/20 text-yellow-400"
-                            : "bg-gray-500/20 text-gray-400"
+                        order.status === 'paid'
+                          ? 'bg-green-500/20 text-green-400'
+                          : order.status === 'pending'
+                            ? 'bg-yellow-500/20 text-yellow-400'
+                            : 'bg-gray-500/20 text-gray-400'
                       }`}
                     >
-                      {order.status === "paid" ? (
+                      {order.status === 'paid' ? (
                         <CheckCircle className="w-3 h-3" />
-                      ) : order.status === "pending" ? (
+                      ) : order.status === 'pending' ? (
                         <Clock className="w-3 h-3" />
                       ) : null}
-                      {order.status === "pending"
-                        ? "Pendente"
-                        : order.status === "paid"
-                          ? "Pago"
+                      {order.status === 'pending'
+                        ? 'Pendente'
+                        : order.status === 'paid'
+                          ? 'Pago'
                           : order.status}
                     </span>
                   </div>
@@ -212,10 +198,7 @@ export default function OrdersPage() {
 
                 <div className="space-y-3">
                   {order.order_items?.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between text-sm"
-                    >
+                    <div key={item.id} className="flex items-center justify-between text-sm">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded bg-white/5 flex items-center justify-center overflow-hidden border border-white/10">
                           {item.products?.image_url ? (
@@ -229,10 +212,8 @@ export default function OrdersPage() {
                           )}
                         </div>
                         <span className="text-gray-300">
-                          <span className="text-yellow-400 font-bold">
-                            {item.quantity}x
-                          </span>{" "}
-                          {item.products?.name || "Produto indisponivel"}
+                          <span className="text-yellow-400 font-bold">{item.quantity}x</span>{' '}
+                          {item.products?.name || 'Produto indisponivel'}
                         </span>
                       </div>
                       <span className="text-white font-medium">
@@ -246,15 +227,13 @@ export default function OrdersPage() {
                   <div className="flex items-center gap-2">
                     <Truck className="w-4 h-4" />
                     <span>
-                      {order.customer_address}, {order.customer_city} -{" "}
-                      {order.customer_zipcode}
+                      {order.customer_address}, {order.customer_city} - {order.customer_zipcode}
                     </span>
                   </div>
                   <div className="flex items-center gap-4">
                     {order.payment_method && (
                       <span className="flex items-center gap-1 capitalize">
-                        <CreditCard className="w-4 h-4" />{" "}
-                        {order.payment_method}
+                        <CreditCard className="w-4 h-4" /> {order.payment_method}
                       </span>
                     )}
                     <p className="text-xl font-bold text-white">
